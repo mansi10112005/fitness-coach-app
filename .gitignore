@@ -13,3 +13,6 @@ dist/
 # OS/editor files
 .DS_Store
 .vscode/
+
+backup.sql
+*.sql
