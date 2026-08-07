@@ -30,4 +30,20 @@ async function sendPasswordResetEmail(toEmail, resetToken) {
   console.log('📧 Preview email at:', nodemailer.getTestMessageUrl(info));
 }
 
-module.exports = { sendPasswordResetEmail };
+async function sendContactMessage({ name, email, message }) {
+  await transporter.sendMail({
+    from: '"FitCoach Contact Form" <noreply@fitcoach.com>',
+    to: 'mansikokate2005@gmail.com',
+    replyTo: email,
+    subject: `New Contact Form Message from ${name}`,
+    html: `
+      <p><strong>Name:</strong> ${name}</p>
+      <p><strong>Email:</strong> ${email}</p>
+      <p><strong>Message:</strong></p>
+      <p>${message}</p>
+    `,
+  });
+}
+
+module.exports = { sendPasswordResetEmail, sendContactMessage };
+

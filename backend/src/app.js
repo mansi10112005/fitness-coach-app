@@ -11,6 +11,7 @@ const assignmentRoutes = require('./routes/assignmentRoutes');
 const appointmentRoutes = require('./routes/appointmentRoutes');
 const messageRoutes = require('./routes/messageRoutes');
 const clientRoutes = require('./routes/clientRoutes');
+const contactRoutes = require('./routes/contactRoutes');
 
 
 
@@ -39,6 +40,7 @@ app.use('/api/coach/assignments', assignmentRoutes);
 app.use('/api/coach/appointments', appointmentRoutes);
 app.use('/api/coach/messages', messageRoutes);
 app.use('/api/client', clientRoutes);
+app.use('/api/contact', contactRoutes);
 
 module.exports = app;
 
