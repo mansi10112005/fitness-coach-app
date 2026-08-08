@@ -73,7 +73,7 @@ function Contact() {
           className="bg-surface/60 backdrop-blur-md border border-white/10 rounded-2xl p-8 space-y-4"
         >
           {contactStatus === 'success' && (
-            <p className="text-secondary text-sm">Message sent! I'll get back to you soon.</p>
+            <p className="text-secondary text-sm">Thank you for sending message, will get in touch soon.</p>
           )}
           {contactStatus === 'error' && (
             <p className="text-primary text-sm">Something went wrong. Please try again.</p>
