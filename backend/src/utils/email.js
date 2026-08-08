@@ -3,7 +3,6 @@ const nodemailer = require('nodemailer');
 const transporter = nodemailer.createTransport({
   host: process.env.EMAIL_HOST,
   port: Number(process.env.EMAIL_PORT),
-  secure: Number(process.env.EMAIL_PORT) === 465,
   auth: {
     user: process.env.EMAIL_USER,
     pass: process.env.EMAIL_PASS,
@@ -31,20 +30,4 @@ async function sendPasswordResetEmail(toEmail, resetToken) {
   console.log('📧 Preview email at:', nodemailer.getTestMessageUrl(info));
 }
 
-async function sendContactMessage({ name, email, message }) {
-  await transporter.sendMail({
-    from: '"FitCoach Contact Form" <noreply@fitcoach.com>',
-    to: 'mansikokate2005@gmail.com',
-    replyTo: email,
-    subject: `New Contact Form Message from ${name}`,
-    html: `
-      <p><strong>Name:</strong> ${name}</p>
-      <p><strong>Email:</strong> ${email}</p>
-      <p><strong>Message:</strong></p>
-      <p>${message}</p>
-    `,
-  });
-}
-
-module.exports = { sendPasswordResetEmail, sendContactMessage };
-
+module.exports = { sendPasswordResetEmail };

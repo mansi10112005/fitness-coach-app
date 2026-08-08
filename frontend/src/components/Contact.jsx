@@ -1,30 +1,14 @@
 import { useState } from 'react';
 import { Mail, Phone, MapPin } from 'lucide-react';
-import api from '../services/api';
 
 function Contact() {
   const [email, setEmail] = useState('');
   const [subscribed, setSubscribed] = useState(false);
 
-  const [contactForm, setContactForm] = useState({ name: '', email: '', message: '' });
-  const [contactStatus, setContactStatus] = useState('');
-
   function handleSubscribe(e) {
     e.preventDefault();
     setSubscribed(true);
     setEmail('');
-  }
-
-  async function handleContactSubmit(e) {
-    e.preventDefault();
-    setContactStatus('');
-    try {
-      await api.post('/contact', contactForm);
-      setContactStatus('success');
-      setContactForm({ name: '', email: '', message: '' });
-    } catch {
-      setContactStatus('error');
-    }
   }
 
   return (
@@ -68,43 +52,11 @@ function Contact() {
           </div>
         </div>
 
-        <form
-          onSubmit={handleContactSubmit}
-          className="bg-surface/60 backdrop-blur-md border border-white/10 rounded-2xl p-8 space-y-4"
-        >
-          {contactStatus === 'success' && (
-            <p className="text-secondary text-sm">Thank you for sending message, will get in touch soon.</p>
-          )}
-          {contactStatus === 'error' && (
-            <p className="text-primary text-sm">Something went wrong. Please try again.</p>
-          )}
-          <input
-            placeholder="Your Name"
-            value={contactForm.name}
-            onChange={(e) => setContactForm({ ...contactForm, name: e.target.value })}
-            className="w-full p-3 rounded-lg bg-black/30 text-white border border-white/10"
-            required
-          />
-          <input
-            type="email"
-            placeholder="Your Email"
-            value={contactForm.email}
-            onChange={(e) => setContactForm({ ...contactForm, email: e.target.value })}
-            className="w-full p-3 rounded-lg bg-black/30 text-white border border-white/10"
-            required
-          />
-          <textarea
-            placeholder="Your Message"
-            rows={5}
-            value={contactForm.message}
-            onChange={(e) => setContactForm({ ...contactForm, message: e.target.value })}
-            className="w-full p-3 rounded-lg bg-black/30 text-white border border-white/10"
-            required
-          />
-          <button
-            type="submit"
-            className="w-full py-3 rounded-lg bg-gradient-to-r from-primary to-secondary text-white font-semibold"
-          >
+        <form className="bg-surface/60 backdrop-blur-md border border-white/10 rounded-2xl p-8 space-y-4">
+          <input placeholder="Your Name" className="w-full p-3 rounded-lg bg-black/30 text-white border border-white/10" />
+          <input placeholder="Your Email" className="w-full p-3 rounded-lg bg-black/30 text-white border border-white/10" />
+          <textarea placeholder="Your Message" rows={5} className="w-full p-3 rounded-lg bg-black/30 text-white border border-white/10" />
+          <button className="w-full py-3 rounded-lg bg-gradient-to-r from-primary to-secondary text-white font-semibold">
             Send Message
           </button>
         </form>
